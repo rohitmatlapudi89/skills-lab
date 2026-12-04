@@ -16,8 +16,7 @@ before anything runs.
 
 **Method:** personas answer in words; a separate scorer agent, which never knows who wrote an
 answer or which variant it is about, maps each answer onto five anchor sentences. Three passes
-with different anchor wordings are averaged. Based on Maier et al. (2025),
-[arXiv:2510.08338](https://arxiv.org/abs/2510.08338).
+with different anchor wordings are averaged.
 
 **Honest about accuracy:** results are labelled *uncalibrated* until the panel has been run blind
 on past tests with known real outcomes (`calibrate` command), and the report states what was checked.
