@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merged scores (judge_merge.py output)",
+  "type": "object",
+  "required": ["method", "passes", "scores"],
+  "properties": {
+    "method": {"const": "scorer-agent"},
+    "passes": {"type": "integer", "minimum": 1},
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["response_id", "measure", "status", "pmf", "expected", "top2"],
+        "properties": {
+          "response_id": {"type": "string"},
+          "measure": {"type": "string"},
+          "status": {"enum": ["ok", "missing", "inapplicable"]},
+          "pmf": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 5, "maxItems": 5},
+          "expected": {"type": ["number", "null"], "minimum": 1, "maximum": 5},
+          "top2": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "passes": {"type": "integer"},
+          "pass_spread": {"type": "number"}
+        }
+      }
+    },
+    "problems": {"type": "array", "items": {"type": "string"}}
+  }
+}

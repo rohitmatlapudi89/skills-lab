@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persona card",
+  "type": "object",
+  "required": ["id", "first_name", "age", "place", "life_stage", "occupation", "income_band",
+               "category_use", "client_relation", "attitudes", "media_habits", "detail", "language"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+-[0-9]{3}$"},
+    "first_name": {"type": "string"},
+    "age": {"type": "integer", "minimum": 16, "maximum": 100},
+    "place": {"type": "string", "description": "town or city and region"},
+    "life_stage": {"type": "string"},
+    "occupation": {"type": "string", "description": "job, or company size and role for B2B"},
+    "income_band": {"type": "string"},
+    "category_use": {"type": "string"},
+    "client_relation": {"enum": ["never", "heard of", "lapsed", "occasional", "regular"]},
+    "attitudes": {"type": "object", "additionalProperties": {"type": "string"}, "minProperties": 3},
+    "media_habits": {"type": "string"},
+    "detail": {"type": "string", "description": "one specific thing that makes them an individual"},
+    "language": {"type": "string"}
+  },
+  "additionalProperties": false
+}

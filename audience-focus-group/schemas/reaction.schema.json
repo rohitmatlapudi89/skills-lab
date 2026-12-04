@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reaction (one persona, one variant)",
+  "type": "object",
+  "required": ["response_id", "answers"],
+  "properties": {
+    "response_id": {"type": "string", "description": "anonymous; the key links it to persona and variant"},
+    "answers": {
+      "type": "object",
+      "required": ["first_reaction", "stood_out", "next_step"],
+      "properties": {
+        "first_reaction": {"type": "string"},
+        "stood_out": {"type": "string"},
+        "next_step": {"type": "string"}
+      },
+      "additionalProperties": {"type": "string", "description": "one answer per measure"}
+    }
+  },
+  "additionalProperties": false
+}

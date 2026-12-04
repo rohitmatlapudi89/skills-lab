@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calibration benchmarks (calibrate.py input)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["test_id", "measure", "real_winner", "variants"],
+    "properties": {
+      "test_id": {"type": "string"},
+      "measure": {"type": "string"},
+      "scoring": {"type": "string", "description": "scoring set-up used for the synthetic run"},
+      "real_winner": {"type": "string"},
+      "variants": {
+        "type": "object",
+        "minProperties": 2,
+        "additionalProperties": {
+          "type": "object",
+          "required": ["synthetic_mean"],
+          "properties": {
+            "synthetic_mean": {"type": "number"},
+            "synthetic_pmf": {"type": "array", "items": {"type": "number"}, "minItems": 5, "maxItems": 5},
+            "real_mean": {"type": ["number", "null"]},
+            "real_pmf": {"type": ["array", "null"], "items": {"type": "number"}}
+          }
+        }
+      }
+    }
+  }
+}
