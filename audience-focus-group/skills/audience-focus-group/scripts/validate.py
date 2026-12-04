@@ -5,7 +5,8 @@ Checks
     leakage    the scorer's input holds only response_id, measure and text, and no
                persona name, segment or variant label appears inside a text
     scores     every pmf sums to 1; missing/inapplicable rates per variant
-    protocol   the run log records the isolation mode, scoring method and settings
+    protocol   the run log records the isolation mode (enforced or instructed), scoring
+               method and settings
                that were frozen in the research plan, and they match what ran
 
     python validate.py --run runs/2026-12-04-meal-kit-launch
@@ -102,8 +103,12 @@ def check(folder: Path) -> dict:
     for field, value in frozen.items():
         if field in log and log[field] != value:
             errors.append(f"{field} was frozen as {value!r} but the run used {log[field]!r}")
-    if log.get("isolation_mode") not in (None, "isolated"):
-        warnings.append(f"isolation mode was {log.get('isolation_mode')!r}: label results directional only")
+    mode = log.get("isolation_mode")
+    if mode is not None and mode not in ("enforced", "instructed"):
+        errors.append(f"isolation mode {mode!r} is not 'enforced' or 'instructed'; "
+                      "this skill does not run without sub-agents")
+    elif mode == "instructed":
+        warnings.append("isolation was instructed, not enforced: say so in the report")
 
     return {"ok": not errors, "errors": errors, "warnings": warnings}
 

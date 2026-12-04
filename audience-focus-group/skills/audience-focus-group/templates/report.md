@@ -6,7 +6,7 @@
 ## Verdict
 1. Overall: [variant] leads on [measure], [clear / too close to call].
 2. By segment: [segment]: [variant]; [segment]: [variant].
-3. Calibration: [uncalibrated / partly / calibrated for scope], mode: [isolated / single-agent].
+3. Calibration: [uncalibrated / partly / calibrated for scope], isolation: [enforced / instructed].
 
 ## What we tested
 - Variants: [codes, cards in appendix]

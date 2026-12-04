@@ -10,7 +10,7 @@ def _write(folder, **files):
 
 def _good(tmp_path):
     _write(tmp_path,
-           plan={"exposures": 2, "frozen": {"scoring_method": "scorer-agent", "isolation_mode": "isolated"}},
+           plan={"exposures": 2, "frozen": {"scoring_method": "scorer-agent", "isolation_mode": "enforced"}},
            key={"r1": {"segment": "Busy parents", "variant": "A", "persona_id": "p1"},
                 "r2": {"segment": "Busy parents", "variant": "B", "persona_id": "p1"}},
            reactions=[{"response_id": "r1"}, {"response_id": "r2"}],
@@ -18,7 +18,7 @@ def _good(tmp_path):
                          {"response_id": "r2", "measure": "m", "text": "not for me"}],
            scores={"scores": [{"response_id": "r1", "measure": "m", "status": "ok", "pmf": [0, 0, .2, .4, .4]},
                               {"response_id": "r2", "measure": "m", "status": "ok", "pmf": [.5, .5, 0, 0, 0]}]},
-           run_log={"scoring_method": "scorer-agent", "isolation_mode": "isolated"})
+           run_log={"scoring_method": "scorer-agent", "isolation_mode": "enforced"})
 
 
 def test_clean_run_passes(tmp_path):
@@ -41,7 +41,7 @@ def test_segment_name_in_text_warns(tmp_path):
 
 def test_changed_protocol_fails(tmp_path):
     _good(tmp_path)
-    _write(tmp_path, run_log={"scoring_method": "ssr", "isolation_mode": "isolated"})
+    _write(tmp_path, run_log={"scoring_method": "ssr", "isolation_mode": "enforced"})
     assert not check(tmp_path)["ok"]
 
 
@@ -49,3 +49,17 @@ def test_bad_pmf_fails(tmp_path):
     _good(tmp_path)
     _write(tmp_path, scores={"scores": [{"response_id": "r1", "measure": "m", "status": "ok", "pmf": [.5, .5, .5, 0, 0]}]})
     assert not check(tmp_path)["ok"]
+
+
+def test_unknown_isolation_mode_is_an_error(tmp_path):
+    _write(tmp_path, run_log={"scoring_method": "scorer-agent", "isolation_mode": "single-agent"})
+    res = check(tmp_path)
+    assert not res["ok"]
+
+
+def test_instructed_mode_warns(tmp_path):
+    _good(tmp_path)
+    _write(tmp_path, plan={"exposures": 2, "frozen": {"scoring_method": "scorer-agent", "isolation_mode": "instructed"}},
+           run_log={"scoring_method": "scorer-agent", "isolation_mode": "instructed"})
+    res = check(tmp_path)
+    assert res["ok"] and any("instructed" in w for w in res["warnings"])

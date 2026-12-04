@@ -4,14 +4,15 @@ Two parts, in this order: themes first (blind), numbers second.
 
 ## 1. Themes, blind
 
-Start the analyst before any score exists. It sees anonymised answers grouped by stimulus code
+Start `audience-focus-group:analyst` before any score exists, with this packet in the task prompt. It sees anonymised answers grouped by stimulus code
 only, never segments, scores or the key.
 
 ```
 You are coding open-ended reactions to [n] pieces of communication, labelled by code.
 For each code, find 3–6 positive themes and 3–6 objections. For each theme give a short name,
 a one-line description, the number of answers that mention it, and 2–3 short, vivid quotes
-with their response_id. Note anything people misunderstood. Do not rank the codes or say which
+with their response_id. Count how many answers name the brand without being asked, and sum up what people noticed
+first. Note anything people misunderstood. Do not rank the codes or say which
 is better.
 
 ANSWERS

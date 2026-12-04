@@ -7,14 +7,25 @@ The research director passes each worker an explicit packet and nothing else: no
 memory, not project files, not other workers' output. If a worker needs a fact, the research director adds
 that fact to the packet.
 
-Instructions alone cannot guarantee isolation. Where the host lets you limit a sub-agent's tools
-or files, give each worker only what its row allows. Record what the host actually supported in
-`run_log.json` (`isolation_mode`: `isolated` or `single-agent`).
+## The plugin agents
+
+The plugin ships one agent per role, in `agents/`. Claude Code enforces their tool lists:
+
+| Agent | `tools` | Why |
+|---|---|---|
+| `audience-focus-group:persona-builder` | `TaskStop` | needs no files; an agent must have at least one tool, and TaskStop reaches nothing |
+| `audience-focus-group:interviewer` | `Read` | opens its own image files; cannot list folders or search, so cannot find other variants |
+| `audience-focus-group:scorer` | `TaskStop` | everything is in its packet |
+| `audience-focus-group:analyst` | `TaskStop` | everything is in its packet |
+
+Record in `run_log.json` which you used: `isolation_mode: "enforced"` with the plugin agents,
+or `"instructed"` with general sub-agents when the plugin agents are not available. The report
+says which.
 
 | Role | Receives | Must not receive | Returns |
 |---|---|---|---|
 | Persona builder | one blueprint row, quota, ID range, language | variants, measures, anchors, client goals | persona cards (schemas/persona.schema.json) |
-| Interviewer | one persona card, one stimulus card, the questions | other personas, other answers, other variants, strategy, anchors, scores, which variant is preferred | one reaction (schemas/reaction.schema.json) |
+| Interviewer | one persona card, one stimulus card with its file paths, the questions | other personas, other answers, other variants, strategy, anchors, scores, which variant is preferred | one reaction (schemas/reaction.schema.json) |
 | Scorer (per pass) | anonymised answers (response_id, measure, text), one anchor wording | persona, segment, variant, client goals, other passes | points per answer and measure |
 | Analyst | anonymised answers, neutral measure definitions | scores, rankings, the key, preferred variant | themes with counts and quotes |
 

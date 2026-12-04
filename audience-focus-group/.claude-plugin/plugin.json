@@ -1,0 +1,8 @@
+{
+  "name": "audience-focus-group",
+  "version": "0.2.0",
+  "description": "An AI focus group: tests 1–5 ads, claims or concepts on AI personas, each interviewed alone, scores the answers blind and reports which version works for which audience. Runs in Claude Code and in Cowork with a connected folder.",
+  "author": {"name": "Rohit Matlapudi"},
+  "license": "MIT",
+  "keywords": ["marketing", "creative testing", "focus group", "personas"]
+}
