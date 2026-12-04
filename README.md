@@ -35,3 +35,7 @@ python -m pytest tests
 
 - **Claude Code:** copy the skill folder into `~/.claude/skills/` (or a project's `.claude/skills/`).
 - **Claude apps:** zip the skill folder and upload it under Settings → Capabilities → Skills.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
