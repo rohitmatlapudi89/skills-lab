@@ -1,6 +1,6 @@
 # Persona builder brief
 
-Start one persona builder per segment, in parallel. Each gets only its segment's blueprint
+Start one `audience-focus-group:persona-builder` per segment, in parallel, with this packet in the task prompt. Each gets only its segment's blueprint
 row, its quota and its ID range. Never the variants, measures, anchors or the client's goals.
 
 ```
@@ -30,5 +30,5 @@ RETURN only JSON matching schemas/persona.schema.json:
 {"personas": [ {card}, ... ], "notes": "any part of the blueprint you could not cover"}
 ```
 
-Freeze the panel (`personas.json`) once the person approves the samples. The same cards are
+Freeze the panel (`personas.json`) once the user approves the samples. The same cards are
 reused for every variant in the run.

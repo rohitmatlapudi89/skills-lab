@@ -29,7 +29,8 @@
 - Themes coded blind before scores are read
 
 ## 6. Run
-- Mode: isolated / single-agent
+- Run size: Quick / Standard / Full (references/worth-it.md)
+- Isolation: enforced (plugin agents) / instructed
 - Interviews: [personas × variants]
 - Rough time and cost: 
 - Calibration status for this client and measure: 

@@ -1,0 +1,16 @@
+{
+  "name": "skills-lab",
+  "owner": {
+    "name": "Rohit Matlapudi"
+  },
+  "metadata": {
+    "description": "Generic, client-agnostic agent skills by Rohit Matlapudi."
+  },
+  "plugins": [
+    {
+      "name": "audience-focus-group",
+      "source": "./audience-focus-group",
+      "description": "AI focus group for ads, claims and concepts. Claude Code and Cowork only."
+    }
+  ]
+}

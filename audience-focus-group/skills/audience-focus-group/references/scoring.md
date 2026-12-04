@@ -26,7 +26,7 @@ Why this design:
 
 ## Scorer brief
 
-Start passes 1, 2 and 3 in parallel, each on every batch, each with its own anchor wording.
+Start `audience-focus-group:scorer` three times in parallel (passes 1, 2 and 3), each on every batch, each with its own anchor wording.
 
 ```
 You are scoring written reactions to advertising and concepts. You do not know who wrote
