@@ -12,18 +12,6 @@ in the audience's own words.
 It is quick direction before money goes into production or media. It is **not** consumer
 research and never replaces it. Say so in every report.
 
-**Method.** Maier et al. (2025), "LLMs Reproduce Human Purchase Intent via Semantic
-Similarity Elicitation of Likert Ratings", arXiv:2510.08338. Four findings shape this skill:
-
-1. Personas must answer in words. Asked for a number, AI personas give flat, middle-of-the-scale answers.
-2. A separate step maps each answer onto five fixed anchor sentences. A separate rater doing
-   this reached about 83% of the reliability of asking the same humans twice, on purchase
-   intent for personal-care concepts. It ranks options well; its spread of scores is less
-   like real people's, so report shares with caution.
-3. Personas need concrete demographics and attitudes, or everyone likes everything.
-4. Results were validated for one measure in one category. Every other use is unvalidated
-   until calibration (below) says otherwise.
-
 ## Roles
 
 You are the **lead**. You talk to the person, hold the private key that links answers to
