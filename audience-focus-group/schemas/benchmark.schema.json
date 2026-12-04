@@ -8,17 +8,17 @@
     "properties": {
       "test_id": {"type": "string"},
       "measure": {"type": "string"},
-      "scoring": {"type": "string", "description": "scoring set-up used for the synthetic run"},
+      "scoring": {"type": "string", "description": "scoring set-up used for the AI panel run"},
       "real_winner": {"type": "string"},
       "variants": {
         "type": "object",
         "minProperties": 2,
         "additionalProperties": {
           "type": "object",
-          "required": ["synthetic_mean"],
+          "required": ["ai_mean"],
           "properties": {
-            "synthetic_mean": {"type": "number"},
-            "synthetic_pmf": {"type": "array", "items": {"type": "number"}, "minItems": 5, "maxItems": 5},
+            "ai_mean": {"type": "number"},
+            "ai_pmf": {"type": "array", "items": {"type": "number"}, "minItems": 5, "maxItems": 5},
             "real_mean": {"type": ["number", "null"]},
             "real_pmf": {"type": ["array", "null"], "items": {"type": "number"}}
           }

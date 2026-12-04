@@ -4,9 +4,9 @@ Each measure has five anchor sentences from a clear "no" (1) to a clear "yes" (5
 the first person, short and plain. Each measure has **three wordings**; each scorer pass uses a
 different one, so no single phrasing drives the result.
 
-Fill `{action}` with the action agreed in Step 2, in the person's words as a customer would say
+Fill `{action}` with the action agreed in Step 2, in the user's words as a customer would say
 it: "buy it", "download the app", "book a demo", "sign up for a trial". Fill `{brand}` with the
-client's name. Show the filled anchors to the person at gate 2. Freeze them in `plan.json`.
+client's name. Show the filled anchors to the user at gate 2. Freeze them in `plan.json`.
 
 If the personas answer in another language, the scorer reads the answers in that language
 against these English anchors; do not translate the answers.
@@ -23,7 +23,7 @@ Default measures by variant type:
 | Email, push, landing page | `action_intent` + `clarity` |
 | Anything about safety, money or data | add `trust` |
 
-If the person wants a measure not listed, write three wordings in the same style and show them.
+If the user wants a measure not listed, write three wordings in the same style and show them.
 
 ## action_intent: would they do the thing
 

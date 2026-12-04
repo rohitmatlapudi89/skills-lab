@@ -30,7 +30,7 @@ Use `templates/report.md`. Rules:
   assumed.
 - Quotes stay in the persona's language, with a translation underneath if the report is in another.
 - Say what the mode allows: isolated mode reports scores; single-agent mode reports themes only.
-- Limits section, always: synthetic panel; the model's own biases; ranks options, does not
+- Limits section, always: AI panel; the model's own biases; ranks options, does not
   forecast sales or conversion rates; calibration status; next step is a test with real people
   (a small survey, an A/B test, five customer interviews) before big spend.
 

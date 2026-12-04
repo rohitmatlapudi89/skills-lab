@@ -8,10 +8,10 @@ def _bench(n, hit=True):
     for i in range(n):
         out.append({"test_id": f"t{i}", "measure": "m", "scoring": "scorer-agent x3",
                     "real_winner": "A" if hit else "B",
-                    "variants": {"A": {"synthetic_mean": 3.5 + i * 0.01, "real_mean": 3.2 + i * 0.01,
-                                       "synthetic_pmf": [.1, .1, .2, .3, .3], "real_pmf": [.1, .1, .2, .3, .3]},
-                                 "B": {"synthetic_mean": 3.0, "real_mean": 2.9,
-                                       "synthetic_pmf": [.2, .2, .2, .2, .2], "real_pmf": [.2, .2, .2, .2, .2]}}})
+                    "variants": {"A": {"ai_mean": 3.5 + i * 0.01, "real_mean": 3.2 + i * 0.01,
+                                       "ai_pmf": [.1, .1, .2, .3, .3], "real_pmf": [.1, .1, .2, .3, .3]},
+                                 "B": {"ai_mean": 3.0, "real_mean": 2.9,
+                                       "ai_pmf": [.2, .2, .2, .2, .2], "real_pmf": [.2, .2, .2, .2, .2]}}})
     return out
 
 

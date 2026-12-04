@@ -6,12 +6,12 @@ scripts), usable in Claude Code, Claude Cowork and claude.ai.
 
 | Skill | What it does |
 |---|---|
-| [audience-focus-group](audience-focus-group/) | A synthetic focus group for any business: learns the client and its customers with a person approving each step, interviews each AI persona in isolation about 1–5 variants, scores the answers blind, and reports which variant works for which audience and why |
+| [audience-focus-group](audience-focus-group/) | An AI focus group for any business: learns the client and its customers with the user approving each step, interviews each AI persona in isolation about 1–5 variants, scores the answers blind, and reports which variant works for which audience and why |
 
 ## audience-focus-group in brief
 
 **Flow:** client discovery → objective and measures → audience blueprint and sample personas →
-frozen plan → isolated interviews → blind themes and scoring → report. A person approves four gates
+frozen plan → isolated interviews → blind themes and scoring → report. The user approves four gates
 before anything runs.
 
 **Method:** personas answer in words; a separate scorer agent, which never knows who wrote an

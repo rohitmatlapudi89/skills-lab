@@ -8,6 +8,11 @@ Why this design:
 - Points across five levels, not one number, keep the uncertainty in a mixed answer.
 - Separate passes with different wordings mean no single phrasing or single judgment decides.
 - The scorer never knows who wrote an answer or which variant it is about.
+- Three is the smallest number that gives a majority when passes disagree (for example two
+  passes call an answer inapplicable and one scores it) and still shows how much the passes
+  spread. Two cannot break a tie; more than three costs more for little change.
+- Each pass is its own sub-agent so it cannot see or echo another pass's points. The research
+  director never scores, because it holds the key and knows which variant each answer is about.
 
 ## Building the scorer input
 

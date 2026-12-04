@@ -2,7 +2,7 @@
 
 Inputs
     scores.json   from judge_merge.py
-    key.json      the lead's private mapping:
+    key.json      the research director's private mapping:
                   {response_id: {"persona_id", "segment", "variant", "run"?}}
     --weights     optional JSON {segment: weight}. Without it, segments are
                   weighted equally and the output says so.

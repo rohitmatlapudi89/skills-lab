@@ -1,4 +1,4 @@
-# Synthetic focus group: [client], [test]
+# AI focus group: [client], [test]
 
 - Date: [DD-MM-YYYY]
 - Author: [name]
@@ -12,7 +12,7 @@
 - Variants: [codes, cards in appendix]
 - Audience: [segments, personas per segment, weights and their basis]
 - Measures: [measures and anchors]
-- Defaults used: [every default the person did not set]
+- Defaults used: [every default the user did not set]
 
 ## Results by segment
 | Variant | [Segment 1] | [Segment 2] | Overall (weighted) |
@@ -29,7 +29,7 @@
 ## Fixes for the other variants
 
 ## Limits
-This is a synthetic panel: AI personas, not people. It ranks options; it does not forecast sales or
+This is an AI panel: AI personas, not people. It ranks options; it does not forecast sales or
 conversion. [Calibration sentence.] Before production or media spend, test the winner with real
 people: a small survey, an A/B test or five customer interviews.
 

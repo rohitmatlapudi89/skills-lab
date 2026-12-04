@@ -1,29 +1,31 @@
 ---
 name: audience-focus-group
-description: Runs a synthetic focus group for any business. First learns who the client is and who its customers are, with a person approving each step, then builds personas, interviews each one in isolation about 1–5 variants (ads, concepts, claims, landing pages, emails, product ideas, pricing), scores the answers with a blinded scorer agent, and reports which variant works for which audience and why. Use when someone wants to pre-test, compare or improve creative, messaging or a concept before launch, asks "which version will work better", or wants quick audience input, even if they do not say "focus group".
+description: Runs an AI focus group for any business. First learns who the client is and who its customers are, with the user approving each step, then builds personas, interviews each one in isolation about 1–5 variants (ads, concepts, claims, landing pages, emails, product ideas, pricing), scores the answers with a blinded scorer agent, and reports which variant works for which audience and why. Use when someone wants to pre-test, compare or improve creative, messaging or a concept before launch, asks "which version will work better", or wants quick audience input, even if they do not say "focus group".
 ---
 
 # Audience focus group
 
-A synthetic focus group: AI personas react in their own words to 1–5 variants, a separate
+An AI focus group: AI personas react in their own words to 1–5 variants, a separate
 scorer turns those words into scores, and you report a winner per audience with the reasons
 in the audience's own words.
 
 It is quick direction before money goes into production or media. It is **not** consumer
-research and never replaces it. Say so in every report.
+research and never replaces it.
 
 ## Roles
 
-You are the **lead**. You talk to the person, hold the private key that links answers to
-personas and variants, and write the report. You never play a persona and never score.
+You are the **research director**. You talk to the user, research the client and its
+audience with them, hold the private key that links answers to personas and variants, and write
+the report. You never play a persona, never score and never code themes.
+
+Sub-agents are used only where a worker must not know what you know: which answer came from
+which variant, or what other personas said.
 
 | Role | Runs as | Gets | Never gets |
 |---|---|---|---|
-| Business researcher | sub-agent | client website, documents, market sources | preferred variant, results |
-| Audience researcher | sub-agent | approved client profile, customer evidence | creative, results |
 | Persona builder | sub-agent | approved blueprint and quotas | creative, measures, anchors |
 | Interviewer | one fresh sub-agent per persona and variant | one persona, one stimulus card, neutral questions | other personas, other answers, strategy, anchors, scores |
-| Scorer | 3 independent sub-agents (passes) | anonymised answers, one anchor wording each | persona, segment, variant label, client goals |
+| Scorer | 3 independent sub-agents, one per anchor wording | anonymised answers, one anchor wording each | persona, segment, variant label, client goals, other passes |
 | Analyst | sub-agent | anonymised answers | scores, rankings, the key |
 
 Full input and output contracts: `references/agent-contracts.md`. Pass each worker an explicit
@@ -35,7 +37,7 @@ Record the mode in `run_log.json` and in the report.
 
 | Mode | When | What the report may say |
 |---|---|---|
-| **Isolated** | the host can start sub-agents (Claude Code, Cowork, API) | "Synthetic panel, scorer-agent scored. Uncalibrated" or "Calibrated for <scope>" |
+| **Isolated** | the host can start sub-agents (Claude Code, Cowork, API) | "AI panel, scorer-agent scored. Uncalibrated" or "Calibrated for <scope>" |
 | **Single-agent** | no sub-agents available | "Directional feedback only". No scores across variants, no winner |
 
 In single-agent mode, write every interview before reading any of them back, and never
@@ -50,7 +52,7 @@ score; give themes and quotes only.
 
 ## Where files live
 
-- **Client profile** (reusable): in the person's own workspace, for example a folder in
+- **Client profile** (reusable): in the user's own workspace, for example a folder in
   Google Drive, Notion or SharePoint, as `clients/<client>/profile.md` and
   `clients/<client>/calibration.json`. Never inside this skill folder.
 - **Run folder**: `clients/<client>/runs/YYYY-MM-DD-<slug>/`. Files are listed in
@@ -63,12 +65,12 @@ score; give themes and quotes only.
 ### 1. Discover the client (gate 1)
 
 If a client profile exists, show its summary and ask whether anything changed. Otherwise
-start the business researcher with `references/client-discovery.md`. It returns
-`templates/client-profile.md` filled in, with every point marked **verified** (with source),
-**inferred** or **unknown**.
+follow `references/client-discovery.md`: ask the user for the website, documents and market,
+research the client, and fill in `templates/client-profile.md` with every point marked
+**verified** (with source), **inferred** or **unknown**.
 
-Show the profile. Ask the person to confirm or correct the inferred and unknown points that
-matter for this test. Save it. **Do not continue until they approve.**
+Show the profile and ask the user the 3–5 inferred or unknown points that matter for this test.
+Save it. **Do not continue until they approve.**
 
 ### 2. Agree the objective (gate 2)
 
@@ -91,12 +93,13 @@ Write `templates/research-plan.md` sections 1–3 and get approval.
 
 ### 3. Discover the audience (gate 3)
 
-Start the audience researcher with `references/audience-discovery.md`. It proposes 2–5
-segments with evidence labels and a blueprint (`templates/audience-blueprint.md`):
-spread of ages, places, incomes, life stage, category habits, attitudes, and the share who
-would not care, **based on evidence, with every assumption stated**.
+Follow `references/audience-discovery.md`: ask the user for customer segments, shares and
+research they already have, then propose 2–5 segments with evidence labels and a blueprint
+(`templates/audience-blueprint.md`): spread of ages, places, incomes, life stage, category
+habits, attitudes, and the share who would not care, **based on evidence, with every assumption
+stated**. Ask the user about the 3 assumptions that would change results most.
 
-Weights: from the person's customer data or strategy. If none, equal weights, labelled as an
+Weights: from the user's customer data or strategy. If none, equal weights, labelled as an
 assumption.
 
 Then start the persona builder (`references/personas.md`) for the whole panel. It works
@@ -112,7 +115,7 @@ analysis rules. Default panel: 30 per segment, 100–150 in total. More adds lit
 persona comes from the same model.
 
 Show the run plan: number of interviews (personas × variants), scorer passes, rough time and
-cost, and the mode (isolated or single-agent). Remind the person of the calibration status.
+cost, and the mode (isolated or single-agent). Remind the user of the calibration status.
 **Wait for "go".** Nothing in the plan changes after this; a change means a new run.
 
 ### 5. Stimulus cards
@@ -168,10 +171,10 @@ Mark `state.md` complete.
 
 ## Ground rules
 
-- Call it a synthetic focus group everywhere. Never present results as consumer research.
+- Call it an AI focus group everywhere. Never present results as consumer research.
 - No statistical-significance language. Use the interval and "too close to call".
-- Never invent client facts, audience data, benchmarks or results. Use what the person
-  gives and what the business researcher verified, and label the rest.
+- Never invent client facts, audience data, benchmarks or results. Use what the user
+  gives and what you verified in Step 1, and label the rest.
 - Personas are composites. Never base one on a real customer, never put personal data into a
   persona, no real or famous people.
 - Keep client material in the client's workspace. Never write client data into this skill.
@@ -181,8 +184,8 @@ Mark `state.md` complete.
 
 | File | Read it |
 |---|---|
-| `references/client-discovery.md` | Step 1, business researcher brief |
-| `references/audience-discovery.md` | Step 3, audience researcher brief |
+| `references/client-discovery.md` | Step 1, researching the client with the user |
+| `references/audience-discovery.md` | Step 3, defining the audience with the user |
 | `references/personas.md` | Step 3, persona builder brief |
 | `references/measures.md` | Steps 2 and 7, measures and anchor wordings |
 | `references/agent-contracts.md` | before starting any sub-agent |

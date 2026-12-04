@@ -1,4 +1,4 @@
-"""Calibration: compare the synthetic panel with past tests whose real result is known.
+"""Calibration: compare the AI panel with past tests whose real result is known.
 
 This is the only step that tells you whether the panel matches reality for a
 given client, category, measure and scoring set-up. Everything else reduces
@@ -8,17 +8,17 @@ Input: benchmarks.json, a list of past tests run blind through the skill:
 [
   {"test_id": "spring-promo-ab",
    "measure": "action_intent",
-   "scoring": "scorer-agent x3",             # scoring set-up used for the synthetic run
+   "scoring": "scorer-agent x3",             # scoring set-up used for the AI panel run
    "real_winner": "B",                       # required
    "variants": {
-      "A": {"synthetic_mean": 3.41, "synthetic_pmf": [..5..],
+      "A": {"ai_mean": 3.41, "ai_pmf": [..5..],
             "real_mean": 3.10, "real_pmf": [..5..]},     # real_* optional
       "B": {...}}}
 ]
 
 Output: hit rate against chance, rank agreement, distribution similarity
 (1 - Kolmogorov-Smirnov distance, the paper's measure), an optional linear
-correction from synthetic to real means, and a status:
+correction from AI panel to real means, and a status:
 
     calibrated     >= 5 tests, hit rate >= 0.8, and (if real distributions were
                    given) mean KS similarity >= 0.85
@@ -78,18 +78,18 @@ def calibrate(benchmarks, min_tests=5, min_hit=0.8, min_ks=0.85):
         v = b["variants"]
         if b["real_winner"] not in v:
             raise ValueError(f"{b['test_id']}: real_winner {b['real_winner']!r} is not a variant")
-        syn_winner = max(v, key=lambda k: v[k]["synthetic_mean"])
+        syn_winner = max(v, key=lambda k: v[k]["ai_mean"])
         hit = syn_winner == b["real_winner"]
         hits.append(hit)
         chance.append(1.0 / len(v))
-        entry = {"test_id": b["test_id"], "synthetic_winner": syn_winner,
+        entry = {"test_id": b["test_id"], "ai_winner": syn_winner,
                  "real_winner": b["real_winner"], "hit": hit}
         for name, d in v.items():
             if d.get("real_mean") is not None:
-                syn_means.append(d["synthetic_mean"])
+                syn_means.append(d["ai_mean"])
                 real_means.append(d["real_mean"])
-            if d.get("real_pmf") and d.get("synthetic_pmf"):
-                ks = ks_similarity(d["synthetic_pmf"], d["real_pmf"])
+            if d.get("real_pmf") and d.get("ai_pmf"):
+                ks = ks_similarity(d["ai_pmf"], d["real_pmf"])
                 ks_vals.append(ks)
                 entry.setdefault("ks_similarity", {})[name] = round(ks, 3)
         per_test.append(entry)
@@ -104,7 +104,7 @@ def calibrate(benchmarks, min_tests=5, min_hit=0.8, min_ks=0.85):
     correction = None
     if len(syn_means) >= 10:
         slope, intercept = np.polyfit(syn_means, real_means, 1)
-        correction = {"real_mean ≈": "intercept + slope × synthetic_mean",
+        correction = {"real_mean ≈": "intercept + slope × ai_mean",
                       "intercept": round(float(intercept), 4), "slope": round(float(slope), 4),
                       "pairs": len(syn_means)}
 
